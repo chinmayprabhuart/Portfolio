@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Sports Banner</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #111;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.banner {
+  width: 99.99%;
+  height: 400px;
+  position: relative;
+  opacity: 0;
+  transform: scale(0.995);
+  animation: bannerReveal 900ms cubic-bezier(.2,.9,.2,1) both;
+  animation-delay: 60ms;
+
+  background: url("portfolio web/R.jpg") center/cover no-repeat;
+} 
+
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6); /* darkness */
+  opacity: 0;
+  animation: overlayFade 900ms ease both;
+  animation-delay: 80ms;
+} 
+
+.content {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: contentFade 700ms ease both;
+  animation-delay: 120ms;
+} 
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        45deg,
+        rgba(230, 73, 34, 0.03),
+        rgba(0, 0, 0, 0.03) 10px,
+
+    );
+}
+
+.content {
+    position: relative;
+    height: 100%;
+    padding: 30px;
+}
+
+.team {
+    color: #ffffff;
+    letter-spacing: 2px;
+    font-size: 35px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: slideUp 700ms ease both;
+    animation-delay: 150ms;
+} 
+
+.hamster {
+    font-size: 150px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    margin-top: -15px;
+    margin-right: 15px;
+    opacity: 0;
+    transform: scale(0.95);
+    animation: pop 700ms cubic-bezier(.2,.9,.2,1) both;
+    animation-delay: 250ms;
+} 
+
+.highlight {
+    color: #ffffff;
+    opacity: 0;
+    animation: fadeIn 600ms ease both;
+    animation-delay: 200ms;
+} 
+
+.player {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    /* keep parent layout static to avoid layout reflow when children animate */
+    opacity: 0;
+    animation: floatIn 700ms ease both;
+    animation-delay: 320ms;
+} 
+
+.player img {
+    display: block; /* ensures image is centered immediately */
+    margin: 0 auto;
+    height: 300px;
+    max-width: 100%;
+    filter: drop-shadow(0 0 15px rgba(0,0,0,0.6));
+    /* start in the visible layout but with initial offset/opacity to avoid jumps */
+    opacity: 0;
+    transform: translateY(24px);
+    will-change: transform, opacity;
+    animation: imgFloat 700ms cubic-bezier(.2,.9,.2,1) both;
+    animation-delay: 380ms; /* slight delay so layout follows parent */
+} 
+
+.player-name {
+    display: inline-block;
+    background: #221710;
+    color: #ffffff;
+    padding: 6px 20px;
+    font-weight: bold;
+    font-size: 20px;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(6px) scale(.98);
+    animation: badgePop 700ms cubic-bezier(.2,.9,.2,1) both;
+    animation-delay: 600ms;
+}
+
+.date {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    font-size: 17px;
+    font-weight: bolder;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateX(12px);
+    animation: slideInRight 700ms ease both;
+    animation-delay: 700ms;
+}
+
+.social {
+    position: absolute;
+    top: 40px;
+    right: 30px;
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+.social span {
+    display: block;
+    margin-bottom: 6px;
+    --i: 0;
+    opacity: 0;
+    animation: socialFade 700ms ease both;
+    animation-delay: calc(780ms + (var(--i) * 80ms));
+}
+
+.social span:nth-child(1){ --i: 0; }
+.social span:nth-child(2){ --i: 1; }
+.social span:nth-child(3){ --i: 2; }
+.social span:nth-child(4){ --i: 3; }
+.social span:nth-child(5){ --i: 4; } 
+
+/* Player image float animation */
+@keyframes imgFloat {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Additional keyframes for all elements */
+@keyframes bannerReveal {
+    from { opacity: 0; transform: scale(0.995); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes overlayFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes contentFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes floatIn {
+    from { opacity: 0; transform: translateY(8px) translateX(-50%); }
+    to { opacity: 1; transform: translateY(0) translateX(-50%); }
+}
+
+@keyframes badgePop {
+    from { opacity: 0; transform: translateY(6px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes socialFade {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .player img {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    </style>
+</head>
+<body>
+
+<div class="banner">
+    <div class="overlay"></div>
+
+    <div class="content">
+        <p class="team">Most Entertaining Show</p>
+
+        <h1 class="hamster">
+            HAM<span class="highlight">S</span>TER
+        </h1>
+
+        <div class="player">
+            <img src="portfolio web/hamster_PNG3.png" alt="Player">
+            <span class="player-name">Pookie</span>
+        </div>
+
+        <p class="date">Starts 10th Jan 2026 </p>
+
+        <div class="social">
+            <span>Book your tickets</span>
+            <span>● www.bookmyshow.com</span>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
